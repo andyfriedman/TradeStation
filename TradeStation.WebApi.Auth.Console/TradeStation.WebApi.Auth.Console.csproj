@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <AssemblyName>TradeStation.WebApi.Auth.Console</AssemblyName>
+    <Configurations>Debug;Release;Release Sim</Configurations>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TradeStation.WebApi.Auth\TradeStation.WebApi.Auth.csproj" />
+    <ProjectReference Include="..\TradeStation.WebApi.Client\TradeStation.WebApi.Client.csproj" />
+    <ProjectReference Include="..\TradeStation.WebApi.Config\TradeStation.WebApi.Config.csproj" />
+  </ItemGroup>
+
+</Project>

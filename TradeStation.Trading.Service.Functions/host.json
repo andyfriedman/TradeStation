@@ -1,0 +1,35 @@
+{
+  "version": "2.0",
+  "functionTimeout": "00:10:00",
+  "logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Function.TokenServiceFunction": "Information",
+      "Function.BarChartImportFunction_Equities": "Information",
+      "Function.BarChartImportFunction_Futures": "Information",
+      "Function.OrderMatrixFunction_Equities": "Information",
+      "Function.OrderMatrixFunction_Futures": "Information",
+      "Function.TimedExitFunction_Equities": "Information",
+      "Function.TimedExitFunction_Futures": "Information",
+      "Function.TradeCoordinatorFunction_Equities": "Information",
+      "Function.TradeCoordinatorFunction_Futures": "Information",
+      "Function.ExitLimitMonitorFunction_Equities_PreMarket": "Information",
+      "Function.ExitLimitMonitorFunction_Equities_PostMarket": "Information",
+      "Function.ExitLimitMonitorFunction_Futures": "Information",
+      "Function.OrderHistoryArchiveFunction": "Information",
+      "Microsoft": "Warning",
+      "Microsoft.Hosting.Lifetime": "Information"
+    },
+    "applicationInsights": {
+      "samplingExcludedTypes": "Request",
+      "samplingSettings": {
+        "isEnabled": true
+      }
+    }
+  },
+  "retry": {
+    "strategy": "fixedDelay",
+    "maxRetryCount": 3,
+    "delayInterval": "00:00:05"
+  }
+}

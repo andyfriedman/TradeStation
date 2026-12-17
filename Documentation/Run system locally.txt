@@ -1,0 +1,27 @@
+To run the system locally with no Azure dependencies:
+
+1. Export .bacpac file from Azure tradestation-db and import to local SQL server.
+
+2. Run the following script to add the REDACTED logon account to the local db, if it doesn't already exist. Otherwise skip.
+
+IF NOT EXISTS(SELECT * FROM sys.syslogins WHERE NAME = 'REDACTED')
+BEGIN
+  CREATE LOGIN [REDACTED] WITH PASSWORD=N'REDACTED', DEFAULT_DATABASE = MASTER, DEFAULT_LANGUAGE = US_ENGLISH, CHECK_POLICY= OFF;
+  ALTER SERVER ROLE [sysadmin] ADD MEMBER [REDACTED]
+  ALTER LOGIN [REDACTED] ENABLE
+END
+
+3. Use the following db connection string where the Azure connection string was used:
+REDACTED
+
+4. Change the SystemSettings:LogProvider config setting from "AppInsights" to "SqlDb". This will dump logs into the ApplicationLogs table instead of app insights.
+
+5. Run the authenticator console app to update tokens in local token store
+  a. Run it once for Sim (Debug) and once for Live (Release).
+  b. Note: Auth tokens are valid for 20 minutes. It may be necessary to do this step again if the TradeCoordinator service (next step) is not running before the token expires.
+
+6. Build and publish the TradeCoordinator service:
+  a. Verify settings in appSettings.Debug.json and appSettings.Release.json config files.
+  b. Build and publish the code to a local directory.
+  c. To register as a Windows service, open up a command prompt in that directory and run the command "TradeStation.Trading.Service.Host.exe install"
+  d. Start the service.

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "TradeStation.Trading.Service": {
+      "commandName": "Project",
+      "sqlDebugging": false
+    }
+  }
+}

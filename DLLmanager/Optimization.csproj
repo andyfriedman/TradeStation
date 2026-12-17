@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <LangVersion>8.0</LangVersion>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{260FC569-35E4-4EE5-8401-FA287C423A81}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Optimization</RootNamespace>
+    <AssemblyName>Optimization</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Data Management\DataMgmt.cs" />
+    <Compile Include="CalcDevel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CalcDevel.Designer.cs">
+      <DependentUpon>CalcDevel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data Management\FuturesContractRollover.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Data Management\FuturesContractRollover.Designer.cs">
+      <DependentUpon>FuturesContractRollover.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data Management\ManifestManager.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Data Management\ManifestManager.Designer.cs">
+      <DependentUpon>ManifestManager.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data Management\OptimRanking.cs" />
+    <Compile Include="Data Management\RankManagerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Data Management\RankManagerForm.Designer.cs">
+      <DependentUpon>RankManagerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data Management\SuperOptimRanking.cs" />
+    <Compile Include="Data Management\Symbol_Data_Purge_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Data Management\Symbol_Data_Purge_Form.Designer.cs">
+      <DependentUpon>Symbol_Data_Purge_Form.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data Management\UtilityForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Data Management\UtilityForm.Designer.cs">
+      <DependentUpon>UtilityForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EmailOrders.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EmailOrders.Designer.cs">
+      <DependentUpon>EmailOrders.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HomeForm3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OptimizationResults.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OptimizationResults.Designer.cs">
+      <DependentUpon>OptimizationResults.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Options.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Options.Designer.cs">
+      <DependentUpon>Options.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Services\FormNormDist.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Services\FormNormDist.Designer.cs">
+      <DependentUpon>FormNormDist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TradeAnalysis.cs" />
+    <Compile Include="TradeAnalysisForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TradeAnalysisForm.Designer.cs">
+      <DependentUpon>TradeAnalysisForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Services\ExcelExport.cs" />
+    <Compile Include="PoolResults.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PoolResults.Designer.cs">
+      <DependentUpon>PoolResults.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Services\FTPupload.cs" />
+    <Compile Include="Services\OrderService.cs" />
+    <Compile Include="Services\RjObrienService.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="Support.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TradeSim.cs" />
+    <Compile Include="Helpers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HomeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HomeForm.Designer.cs">
+      <DependentUpon>HomeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HomeForm2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="CalcDevel.resx">
+      <DependentUpon>CalcDevel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data Management\FuturesContractRollover.resx">
+      <DependentUpon>FuturesContractRollover.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data Management\ManifestManager.resx">
+      <DependentUpon>ManifestManager.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data Management\RankManagerForm.resx">
+      <DependentUpon>RankManagerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data Management\Symbol_Data_Purge_Form.resx">
+      <DependentUpon>Symbol_Data_Purge_Form.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data Management\UtilityForm.resx">
+      <DependentUpon>UtilityForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EmailOrders.resx">
+      <DependentUpon>EmailOrders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HomeForm.resx">
+      <DependentUpon>HomeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OptimizationResults.resx">
+      <DependentUpon>OptimizationResults.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Options.resx">
+      <DependentUpon>Options.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Services\FormNormDist.resx">
+      <DependentUpon>FormNormDist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TradeAnalysisForm.resx">
+      <DependentUpon>TradeAnalysisForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PoolResults.resx">
+      <DependentUpon>PoolResults.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DataImporter\DataImporter.csproj">
+      <Project>{c5259b41-fbad-4c44-81ed-39c38fbf7007}</Project>
+      <Name>DataImporter</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MetaTechIntraday\MetaTechIntraday.csproj">
+      <Project>{e90756a6-a3e6-4f8e-891d-7d8a00009283}</Project>
+      <Name>MetaTechIntraday</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TradeStation.TradeLogic\TradeStation.TradeLogic.csproj">
+      <Project>{45bedcb3-e6ff-47c4-a34b-afc05ea8f53e}</Project>
+      <Name>TradeStation.TradeLogic</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TradeStation.WebApi.Auth\TradeStation.WebApi.Auth.csproj">
+      <Project>{4ac54673-c363-42e6-8efe-798147537199}</Project>
+      <Name>TradeStation.WebApi.Auth</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TradeStation.WebApi.Client\TradeStation.WebApi.Client.csproj">
+      <Project>{bedf5da8-111d-4704-b397-6c2843fc52bd}</Project>
+      <Name>TradeStation.WebApi.Client</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TradeStation.WebApi.Common\TradeStation.WebApi.Common.csproj">
+      <Project>{345e6739-2f40-467e-969f-a97a0128ebf2}</Project>
+      <Name>TradeStation.WebApi.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TradeStation.WebApi.Config\TradeStation.WebApi.Config.csproj">
+      <Project>{62be6e7e-9fc2-429b-badf-a84bfc9249c4}</Project>
+      <Name>TradeStation.WebApi.Config</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TradeStation.WebApi.Data\TradeStation.WebApi.Data.csproj">
+      <Project>{1d5cef39-6b40-4917-a593-a2eca0efb7b2}</Project>
+      <Name>TradeStation.WebApi.Data</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Chart.ico" />
+    <None Include="Resources\MetaTechLogo.ico" />
+    <None Include="Resources\Ding.wav" />
+    <None Include="Properties\Ding.wav">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="HtmlAgilityPack">
+      <Version>1.11.29</Version>
+    </PackageReference>
+    <PackageReference Include="NPOI">
+      <Version>2.4.1</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,18 @@
+﻿@page
+@model AuthModel
+@{
+    ViewData["Title"] = "TradeStation API Authentication";
+}
+ 
+    <center>
+        <h2>TradeStation Web API Authentication</h2>
+        <p>&nbsp;</p>
+        <h4>You are logged in as: <b>@ViewData["UserId"]</b></h4>
+        <p>&nbsp;</p>
+        <span><b>Auth Token:</b></span><br />
+        <textarea cols="60" rows="10">@ViewData["AuthToken"]</textarea>
+        <p>&nbsp;</p>
+        <span><b>Refresh Token:</b></span><br />
+        <textarea cols="60" rows="10">@ViewData["RefreshToken"]</textarea>
+    </center>
+

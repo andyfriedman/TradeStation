@@ -1,0 +1,58 @@
+Checklists
+
+Batch Optimization
+	Delete old Summary, Optimloop records
+	Reorder Tkey in Symbols
+	Barchart import batch
+	Temporarily activate new symbols to be in manifest
+	Refresh/Maintain Manifest
+	Temporarily de-activate new symbols
+	Data Importer - Batch Import
+	Manifest form - Recopy chart data button
+	Run across MV3, MV4, maybe laptop and MV5
+	Manifest progress diagnostics SQL script
+	Run sql query "refresh _TrSettings_Copy.sql"
+	Correlation from HomeForm menu
+	Go - Ranking
+	Super Ranking
+	SQL query - TrSettings before after comparison; Evaluate in Excel 
+	Rolldown from HomeForm menu
+	SQL query - Audit Tradecoordinator for active and zero ROI
+	Ranking fails - set Active = 0
+	Add to cumulative Ranking Fails list (excel)
+	New Symbols - activate or de-activate
+
+
+New symbol - equity
+	Add to new_symbols.txt
+	Check each symbol in TradeStation Chart
+	Run "New Symbol Records" from HomeForm menu
+	Optimization, run local manually (see above)
+	Volatility from HomeForm menu
+	Coorelation from HomeForm menu
+	RankManager Form, Summary Ranking, Super Ranking
+	Tc, Tc_sim update old inactive, new active
+
+
+New symbol - futures
+	Close Sim/Live positions in expiring symbol
+	Maybe new contracts already added
+	Add to new_symbols.txt
+	Check each symbol in TradeStation Chart
+	Get margins, get Expir Date - Barchart
+	Run "New Symbol Records" from HomeForm menu
+	Table FuturesXref new recs; update Active col for expiring
+	Table SymbolTranslation
+	Run Continuous One Test
+	Table Symbols category, expiration & first notice fields 
+	Run "Symbol_Expirations.sql" to check expirations
+	Ts-db FuturesValues if new root
+	Optimization, run local manually (see above)
+	Volatility from HomeForm menu
+	Coorelation from HomeForm menu
+	RankManager Form, Summary Ranking, Super Ranking
+	Ts-db TC, TC_sim, change AssetType to Futures, FuturesContracts value
+	Tc, Tc_sim update old inactive, new active
+	TC, TC_sim delete expired contract symbol 
+	Audit FuturesXref vs TradeCoordinator
+	Rolldown from HomeForm menu (includes Optimization Ranking, Re-sorting)

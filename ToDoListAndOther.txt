@@ -1,0 +1,185 @@
+To Do List - TSdll
+------------------
+New symbols
+	fix multiple messagebox for equities
+	test futuresXref if Future
+
+FuturesXref table
+	Set Active value based on TC, TC_Sim
+	Replace entirely with query of FuturesValues & TradeCoordinator (see query)
+
+Bifurcate Long/Short optimization
+
+Manifest Manager
+	scroll to... C:\@temp\scrat_code.txt
+	if all started/finished, cycle back, pick oldest record 
+SuperRanking
+	add Correlation run before SuperRanking
+	add Continuous Symbol Roll-down after
+OptimRanking.cs, SuperOptimRanking
+	Add screen color change and restore
+	Merge Rank & SuperRank
+	delete Dump2text module and references
+	re-order code modules
+
+Move FuturesXref to Azure or eliminate entirely with queries
+
+Maybe... Triggers for TradeCume, _Sim, updated by insert not by update
+
+Current tasks	
+	Optimization
+		Secondary level runs and modify OptimResults form
+			use TrSetSaved values for secondary optim
+		Days from 255 to 390 (18 months, see const MaxDays in OrderMatrix)
+	Futures 
+		settlement times table (see Excel file)
+	Pooling
+		alternate OptimResults form, writes to many settings OR maybe automatic
+		Symbols table management form to set pool number (501...), resequence 1-100
+		Clear previous records in PoolBarCap by button push or other
+		Compare some individual optim results to pooled
+	Purge screen - add PooledSummary
+	Limit of sim is crash at 77,672, out of memory.  Set ParamsArray to 77,000
+
+	HomeForm2 code should reflect debug/release in CommonStart
+		$@"DELETE FROM [TradeDetail_Sim] where Symbol = '{symbol.ToString()}' ";
+	Revert TradeCommand in SymbolLoop in OrderMatrix 
+		go back to compute for each iteration instead of once
+		add back column OrderType to TradeDetail table
+	StdDeviation capture in OrderMatrix for MV5 is deprecated/out
+	Spreads in ES mini, Oct vs Dec for example
+	MV5 to connection string instead of "."; maybe not - optimization fail on non-MV machines
+	Changes to all remaining nchar fields to nvarchar
+	Optim form, replace 'done' msgbox with form color change, label 'working...'
+	DataHelpers.FetchTable can be used in more modules where it can replace similar code
+		also MyUpdate() in HomeForm3
+	Rename DLLmanager folder
+	Delete references to BarCapture1 and DLL paradigm, also deprecated tables in SQL
+	Change IterThreshold from 0.5 fixed value to parameter, DLLops line 597
+	Intraday exits, gain/loss based on hi,lo
+	Modify exits gain/loss measured on StdDev, not close price
+		conflict with barIntervals shorter than one day
+	Split dependancy on SkipBoundary for 2-dim calc; make separate parameter
+	Lookahead and timedexit are separate parameters or drop timed exit
+		Maybe remove logic for exit at lookahead (no more timed exit)
+	If zero items from Iteration, message box and exit, instead of error
+	Add timed exit (3,5,999 days) and logic to deal with conflicts
+	Maybe this: DLLops, RoamArry and BaseArray all delta based previous close, not previous hi,lo,open
+	In MatrixLoop() use GetTradeCoordTable() and GetSettingsTable() 
+	Put try-catch around line 118 DataImporterForm.cs to intercept invalid symbols
+	Tick or 1-second or 1-hour intervals
+	Expand all tables for Machine column for Laptop name, 16 is OK, all TradingDataSet table adapters too
+	Include volume as another column in Euc Distance (average-normalized-index value, weighted against prices...)
+	Filter out ex-dividend and other broad market events from price movement
+	Laptop2, Laptop3 and MV4 
+		Add connection strings, and code adapts to local environment (see automuse)
+
+	Code clean up
+		Rename from TradeSim to TradeLive etc
+		Collapse duplicate TradingConnectionString (delete) into TradingConnectionString2 (save)
+			see TableAdapter properties
+		Make single shared connection string setting for all three projects (importer, manager, dll)
+		Delete all references to tblBarCapture and tblMgmtCapture; also from SQL queries
+		Drop all references to CSV, no longer used
+	Convert num1, num2 etc in Iterate to array num(1), num(2) etc
+	For SimLoop capture, get Idx, Timestamp from sql query of tbl tblBarCapture, top 2 desc
+	"30 sec", "0x sec" still hard coded in more than one location including MyDemo22
+	Change to modal form from messagebox "Loop Test finished."
+	Adding records to TrSettings in HomeForm does not work
+	Change try/catch around tblSummary to intercept if table exceeds known limit
+	Table2sql, Delete-From, in DLLops2 is superfluous, can be re-factored
+	Add to SingleLoop, delete previous records this symbol only (like SerialLoop)
+	Roaming login from Starbucks vs Azure allowed IP address table
+
+
+Operating issues - speed
+	Run Debugging off
+	Maybe for speed convert all: double to float, long to int
+Trading logic
+	Run expanded/alternate optimization 
+		traditional exit theory, cut losses, let profits run, dynamic brackets
+		additional positions only if previous position is profitiable
+		upper lower brackets favor cutting loss amounts instead of more frequent gains
+
+Operational - TradeStation issues/questions
+	cost of short position
+
+Code cleanup
+	case "D/T" in trade management seems unecessary since only buy/sel/hold are allowed thru
+	commented-out code
+	unassigned unused variables
+	unused "using system"
+	warnings and messages is Error List window
+	resolve warnings and messages
+	remove myPositionRev field from tables, adapters and code
+	many unused fields in settings table, other tables
+	Start, Increment, Target -> Start, Step, Stop
+	Delete use of and references to csv files
+
+Additional features
+	Change error message "Too may rows for Param" from end-program to try-again.
+	Top program spawns up to 8 instances each working on portion of ParamArray
+	Add menu bar at top: Text file imported from other dll solution, selective rows purge from capture tables
+	Possible speedup
+		utilize GPU instead of CPU
+			Cuda limited to Nvida, in MV5, but AMD in MV4.
+			OpenCL example https://www.codeproject.com/Articles/1116907/How-to-Use-Your-GPU-in-NET
+	Parallel RunSim
+		refactor all code, no static modules
+		one-minute loop surveys check-offs, calculates ETA
+		preliminary results 12 seconds vs 21 seconds. get another PC.
+
+	expand EucDist from just closing price to hi-low-close
+	tradecommand string from dll to TS:  increase quantity from two digits to three digits
+	pre-calc with array of possible next bar closing prices and respective BSH results
+	
+Extended features
+	Try Optimization by hourly price quotes
+	Try paradigm where hold = exit position, instead of do nothing
+
+
+
+==============================================================
+OPERATIONAL NOTES
+==============================================================
+To go live
+	Release build
+	(to test set SendOrders = false)
+	Run exe from Release folder not Debug folder
+
+Authentication process
+	AccountID, Key, and Secret sent to TradeStation Web API
+		TS returns Auth secret code good for 30 seconds
+	Goes back to TS Web Api
+		TS returns Auth token, good for 20 minutes
+		Auth token stored in Cosmos DB
+			used for quotes, orders, to get refreshed token
+
+Date Time Extensions here:
+TradeStation.WebApi.Common\Extensions\
+	DateTimeExtensions.cs
+		
+Perpetual token
+	https://sim-api.tradestation.com/v2/authorize/?redirect_uri=https://tradestation-sim.azurewebsites.net/auth&client_id=REDACTED&response_type=code
+In command box (deprecated)
+	C:\Data\C#\TradeStation\TradeStation.Trading.Service\bin\Debug\netcoreapp3.1\TradeStation.Trading.Service.exe
+To install service
+	C:\Data\C#\TradeStation\TradeStation.Trading.Service\bin\Release\netcoreapp3.1>TradeStation.Trading.Service.exe install
+Azure log
+	https://portal.azure.com/#@REDACTED.onmicrosoft.com/resource/subscriptions/REDACTED/resourcegroups/tradestation-rg/providers/microsoft.insights/components/trade-coordinator-service/logs
+
+
+Debugging 
+	to get the contents of array, enter this in immediate window
+	for example, priceList is the array
+	System.IO.File.WriteAllLines("c:/@temp/foo.txt", priceList.ConvertAll(System.Convert.ToString))
+
+
+SQL decimal precision
+	alter table [TickValue] alter COLUMN Tick decimal (10,6) not null
+
+Instructions to run locally
+	C:\Data\C#\TradeStation\Documentation\Run system locally.txt
+
+Order Resolver - fix SQL tables
+	C:\Data\C#\TradeStation\TradeStation.OrderResolver.Console\bin\Debug\netcoreapp3.1\TradeStation.OrderResolver.Console.exe
